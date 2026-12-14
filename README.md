@@ -1,90 +1,55 @@
 # Katula Vaishnavi · Portfolio
 
-A clean, professional student portfolio with a warm personality.
-Built with plain HTML, CSS, and JavaScript — no frameworks, no build step.
+An immersive, three-stage portfolio: a developer boot console, a WebGL warp through a
+time-space tunnel, and an editorial site where every contents entry opens through its own portal.
+Plain HTML, CSS and JavaScript modules. No framework and no build step, so GitHub Pages serves it as is.
 
-## Run it
+Live at https://k-vaishnavi12.github.io/portfolio/
 
-Double-click `index.html` to open in your browser. That's it.
+## Run locally
 
-## File tree
+The scripts are ES modules, so the page needs a local server (opening `index.html` from disk won't run them):
 
-```
-portfolio/
-├── index.html       <- the page
-├── css/style.css    <- all styling
-├── js/main.js       <- theme toggle + smooth scroll + reveal
-├── assets/          <- put your photo + resume here
-└── README.md        <- this file
+```bash
+python -m http.server 8000
 ```
 
-## Customize
+Then open http://localhost:8000.
 
-### 1. Add your photo
-Drop a portrait photo as `assets/profile.jpg`. Then in `index.html`,
-find the `<div class="photo-placeholder">` block and replace it with:
+## Structure
 
-```html
-<img src="assets/profile.jpg" alt="Katula Vaishnavi" />
+```
+index.html        all content: boot screen, home, and the eleven notes (00 Profile ... 10 Contact)
+css/style.css     tokens and themes at the top, then boot, warp, home, notes, responsive, reduced motion
+js/main.js        orchestration: stages, view manager, routing (#hash), keyboard, theme, cursor
+js/boot.js        stage 1: terminal sequence, particle field, floating code
+js/warp.js        stage 2: Three.js tunnel (loaded lazily from a CDN) with a Canvas 2D fallback
+js/portal.js      section transitions: a circular portal with a unique decoration per note
+js/sections.js    per-note interactions (agents, RAG pipeline, MediCare languages, DSA lab, toolkit)
+assets/           resume.pdf
 ```
 
-### 2. Add your resume
-Drop your CV as `assets/resume.pdf`. The Resume pill in the hero already
-links to it — the button will show a toast if the file is missing.
+## How it behaves
 
-### 3. Update projects
-In `index.html`, find "ML Mini-Project" and "Java DSA Practice" and
-replace them with your real projects. Each project card needs:
-- Year + status
-- Title
-- Subtitle (one-line tagline)
-- Description (2-3 sentences)
-- Tech stack tags
-- GitHub link
+- The intro runs once per browser session. Deep links such as `/#rag` skip straight to that note,
+  and **Replay intro** on the home page plays it again.
+- Keys: `←` `→` move between notes, `0`–`9` jump to a note, `Esc` returns to the index.
+- **Invert** switches between the paper and carbon themes with a circular wipe; the choice is saved.
+- With `prefers-reduced-motion`, the warp is skipped and portals become a simple cross-fade.
+- If JavaScript fails, the page falls back to a plain, scrollable document.
 
-### 4. Update education
-Replace "Your school name" with your actual school name in the
-Education section.
+## Placeholders to fill in
 
-### 5. Change the accent color
-All design tokens are at the top of `css/style.css` under `:root`.
-The main accent is `--accent: #D2533B` (warm terracotta).
-Try other warm colors like:
-- `#C2492E` (deeper rust)
-- `#E07856` (lighter coral)
-- `#A8443B` (brick)
-- `#2E6B5C` (forest — keep --accent-soft and --accent-deep matching)
+Search `index.html` for `TODO`:
 
-## Deploy
+1. **AmazonQA-RAG**: the measured RAGAS scores (from `results/ragas_comparison.png` in that repo).
+2. **PatientFlow AI**: a description of the LLM integration (the project README doesn't cover it yet).
+3. **Contact**: any other profile links (LeetCode, Kaggle, ...), or delete that line.
 
-### Netlify drop (instant)
-1. Go to https://app.netlify.com/drop
-2. Drag this `portfolio` folder onto the page
-3. You get a live URL immediately
+## Editing content
 
-### GitHub Pages (free + uses your username)
-1. Create a repo called `K-Vaishnavi12.github.io`
-2. Push these files to the root
-3. Live at https://K-Vaishnavi12.github.io
-
-## Features
-
-- Light + dark mode (auto-respects system, manual toggle in nav)
-- Subtle photo card 3D tilt on hover
-- Smooth scroll for nav links
-- Scroll-triggered reveal animations
-- Resume button with friendly toast fallback if file is missing
-- Fully responsive (breakpoints at 960px and 540px)
-- Honors `prefers-reduced-motion`
-- Semantic HTML + accessible nav
-
-## Earlier versions
-
-These are kept as siblings in case you want to revisit a design:
-- `portfolio-creative-version` — playful (stickers, polaroid, doodles)
-- `portfolio-professional-version` — navy + electric blue corporate look
-- `portfolio-pastel-version` — soft lavender + peach
-- `portfolio-bold-version` — coral + ink "Neural Garden"
-- `portfolio-bento-version` — Apple bento grid
-- `portfolio-saas-minimal` — Linear / Vercel style
-- `portfolio-terminal-version` — green-on-black hacker vibe
+- **Add a note:** copy a `<section class="view dim">` block, give it an `id`, `data-label`,
+  `data-portal` (one of the styles in `js/portal.js`) and `data-acc` (accent colour), then add the id
+  to `ORDER` in `js/main.js` and an entry to the contents list.
+- **Toolkit links:** each tool's `data-in` lists the note ids that use it.
+- **Resume:** replace `assets/resume.pdf`.

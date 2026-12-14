@@ -1,584 +1,617 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="paper">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Katula Vaishnavi · AI Developer · CSE student at Malla Reddy University · building agentic AI" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Katula Vaishnavi — Systems that hold up</title>
+    <meta name="description" content="Katula Vaishnavi, final-year CSE student in Hyderabad. Agents, retrieval pipelines and data platforms. Open to AI/ML, SDE and Data roles for 2027." />
     <meta name="author" content="Katula Vaishnavi" />
-    <title>Katula Vaishnavi — AI Developer</title>
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="Katula Vaishnavi — Systems that hold up" />
+    <meta property="og:description" content="Agents, retrieval pipelines and data platforms, with the trade-offs written down." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23FF3B1F' stroke-width='5'/%3E%3C/svg%3E" />
+    <script>
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+            try {
+                var t = localStorage.getItem('kv-theme');
+                if (t === 'carbon' || t === 'paper') d.setAttribute('data-theme', t);
+                var ids = ['home','about','corp','rag','dwh','patient','fake','dsa','medi','experience','skills','contact'];
+                var h = (location.hash || '').slice(1);
+                if (ids.indexOf(h) > -1 || sessionStorage.getItem('kv-booted') === '1') d.classList.add('skip-boot');
+            } catch (e) {}
+            /* if modules never load (file://, blocked CDN, old browser) fall back to the static page */
+            setTimeout(function () { if (!window.__kvReady) { d.classList.remove('js'); d.classList.add('static'); } }, 4000);
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+    <a class="skip" href="#home" id="skipLink">Skip intro</a>
+    <div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
 
-    <!-- ============ NAV ============ -->
-    <header class="nav">
-        <div class="nav-inner">
-            <a href="#top" class="brand">
-                <span class="brand-mark">KV</span>
-                <span class="brand-text">Katula Vaishnavi</span>
-            </a>
+    <!-- ============================================================
+         STAGE 1 — WELCOME
+         ============================================================ -->
+    <section class="boot" id="boot" aria-label="Welcome">
+        <canvas class="boot-field" id="bootField" aria-hidden="true"></canvas>
+        <div class="boot-grid" aria-hidden="true"></div>
+        <div class="boot-code" id="bootCode" aria-hidden="true"></div>
+        <div class="boot-vignette" aria-hidden="true"></div>
 
-            <nav class="nav-menu">
-                <a href="#about" class="nav-link">About</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#work" class="nav-link">Work</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#certs" class="nav-link">Certs</a>
-                <a href="#education" class="nav-link">Education</a>
-                <a href="#contact" class="nav-link">Contact</a>
+        <header class="boot-bar">
+            <span class="boot-id"><b>KV</b>://universe</span>
+            <span class="boot-dim">17.385°N · 78.486°E</span>
+            <span class="boot-gap"></span>
+            <span class="boot-dim" id="bootClock">--:--:--</span>
+            <button class="boot-skip" id="skipIntro" type="button">Skip intro</button>
+        </header>
+
+        <div class="boot-core">
+            <h1 class="boot-hello" id="bootHello" aria-label="Hello, world.">
+                <span class="glitch" data-text="HELLO, WORLD.">HELLO, WORLD.</span>
+            </h1>
+            <p class="boot-welcome">Welcome to my universe.</p>
+
+            <div class="console" id="console">
+                <div class="console-head">
+                    <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>vaishnavi@universe: ~/portfolio</span>
+                    <span class="console-tag">zsh · utf-8</span>
+                </div>
+                <div class="console-body">
+                    <p class="c-line c-cmd"><span class="c-prompt">❯</span> <span id="bootCmd"></span><span class="c-caret" id="bootCaret"></span></p>
+                    <p class="c-init" id="bootInit">Initializing Vaishnavi's Portfolio...</p>
+                    <ol class="c-log" id="bootLog" aria-live="polite"></ol>
+                    <div class="c-progress" aria-hidden="true">
+                        <span class="c-bar"><i id="bootBar"></i></span>
+                        <span class="c-pct" id="bootPct">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="enter-wrap">
+                <button class="enter-btn" id="enterBtn" type="button" data-magnetic disabled>
+                    <span class="enter-glow" aria-hidden="true"></span>
+                    <span class="enter-label"><b>[</b> ENTER THE UNIVERSE <b>]</b></span>
+                </button>
+                <p class="enter-hint" id="enterHint">Press <kbd>Enter</kbd></p>
+            </div>
+        </div>
+
+        <footer class="boot-foot">
+            <span>agents</span><span>retrieval</span><span>data platforms</span><span class="boot-gap"></span><span>build 2026.12</span>
+        </footer>
+    </section>
+
+    <!-- ============================================================
+         STAGE 2 — TIME-SPACE TRANSITION
+         ============================================================ -->
+    <div class="warp" id="warp" aria-hidden="true">
+        <canvas id="warpCanvas"></canvas>
+        <div class="warp-flash" id="warpFlash"></div>
+    </div>
+
+    <!-- ============================================================
+         STAGE 3 — THE NOTES
+         ============================================================ -->
+    <div class="site" id="site">
+        <header class="topbar" id="topbar">
+            <button class="brand" type="button" data-go="home" aria-label="Back to index">KV</button>
+            <span class="tb-sep" aria-hidden="true">|</span>
+            <span class="tb-meta">Hyderabad · CSE · 2027</span>
+            <span class="tb-folio" id="folio" aria-live="polite"></span>
+            <span class="tb-gap"></span>
+            <nav class="tb-links" aria-label="Profiles">
+                <a href="https://github.com/K-Vaishnavi12" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/katula-vaishnavi-346a14338" target="_blank" rel="noopener">LinkedIn</a>
+                <button type="button" id="invert" aria-pressed="false">Invert</button>
+                <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
             </nav>
+        </header>
 
-            <div class="nav-actions">
-                <a href="assets/resume.pdf" target="_blank" rel="noopener" id="resumeLink" class="nav-cta">
-                    Resume
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-                    </svg>
-                </a>
-            </div>
-        </div>
-    </header>
+        <main class="views" id="views">
 
-    <main id="top">
-
-        <!-- ============ HERO ============ -->
-        <section class="hero">
-            <div class="aurora" aria-hidden="true"></div>
-            <div class="container">
-
-                <p class="hero-intro">
-                    <span class="status-dot"></span>
-                    Open to AI/ML, SDE &amp; Data roles · 2027 placements + internships
-                </p>
-
-                <h1 class="hero-h">
-                    I build quietly ambitious <span class="grad">AI</span>.
-                </h1>
-
-                <p class="hero-lede">
-                    I'm Katula Vaishnavi, a final-year CSE student in Hyderabad. I build
-                    AI agents, ML systems, and full-stack apps that actually reach users —
-                    Python on weekdays, Java on weekends, SQL whenever a question gets
-                    interesting. The work I'm proudest of doesn't live on my laptop; it
-                    ships, talks back, and quietly improves. Open to AI/ML, SDE, and Data
-                    roles and internships for 2027.
-                </p>
-
-                <p class="hero-meta">
-                    <span><span class="m-key">Loc</span> Hyderabad, IN</span>
-                    <span class="m-sep"></span>
-                    <span><span class="m-key">Focus</span> AI/ML · Data · SDE</span>
-                    <span class="m-sep"></span>
-                    <span><span class="m-key">Stack</span> Python · Java · SQL · AWS / Azure</span>
-                </p>
-
-                <p class="hero-easter">
-                    Reading docs so my agents don't have to.
-                </p>
-
-                <div class="hero-cta">
-                    <a href="assets/resume.pdf" target="_blank" rel="noopener" id="resumeLink" class="btn btn-primary">
-                        View Resume
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-                        </svg>
-                    </a>
-                    <a href="#work" class="btn btn-ghost">
-                        View Projects
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-                        </svg>
-                    </a>
-                </div>
-
-                <div class="hero-links">
-                    <a href="https://github.com/K-Vaishnavi12" target="_blank" rel="noopener" class="link">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12 0 17.302 3.438 21.8 8.207 23.387c.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                        <span>GitHub</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/katula-vaishnavi-346a14338" target="_blank" rel="noopener" class="link">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 11-.001-2.751 2.063 2.063 0 010 2.751zm-1.187 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="mailto:kvaishu0405@gmail.com" class="link">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
-                        <span>Email</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ MINI STATUS ROW ============ -->
-        <section class="status-row" aria-label="Quick status">
-            <div class="container">
-                <div class="status-grid">
-                    <div class="status-block">
-                        <span class="status-label">
-                            <span class="status-dot small"></span>
-                            What I'm building now
-                        </span>
-                        <p class="status-text">
-                            A voice-first Telugu shopping agent
-                            <span class="status-sub">— LangGraph + Bhashini.</span>
-                        </p>
-                    </div>
-                    <div class="status-block">
-                        <span class="status-label">
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                            What I'm learning next
-                        </span>
-                        <p class="status-text">
-                            System design, RAG pipelines,
-                            <span class="status-sub">and the quieter half of MLOps.</span>
-                        </p>
-                    </div>
-                    <div class="status-block">
-                        <span class="status-label">
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                            What I'm looking for
-                        </span>
-                        <p class="status-text">
-                            AI/ML, SDE, or Data roles &amp; internships for 2027
-                            <span class="status-sub">— startups welcome.</span>
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ ABOUT ============ -->
-        <section id="about" class="section">
-            <div class="container">
-                <div class="sec-head">
-                    <span class="sec-num">01</span>
-                    <h2 class="sec-h">About</h2>
-                </div>
-
-                <div class="prose">
-                    <p class="lead">
-                        Calm systems-thinker. Slightly nerdy. Mildly obsessed with shipping.
-                    </p>
-                    <p>
-                        I fell into AI three years ago through a half-working chatbot and never
-                        really left. What started as curiosity turned into a real engineering
-                        practice — building agents that don't just generate text, but
-                        <strong>do things</strong>: call tools, hold state, make decisions, and
-                        clean up after themselves.
-                    </p>
-                    <p>
-                        Most of my work sits at the messy seam between research and product —
-                        <strong>LangGraph</strong> orchestration, retrieval pipelines,
-                        multilingual interfaces, and the unglamorous deployment work that turns a
-                        notebook into something a stranger can use on a Tuesday morning.
-                    </p>
-                    <p>
-                        I care most about <strong>AI that serves people LLMs usually ignore</strong>.
-                        India has 1.4 billion people; most models still treat that as a rounding
-                        error. My current project ships in Telugu first, English second.
-                    </p>
-                    <p class="now-text">
-                        Right now: building <strong>Bazaar Buddy v2</strong>, picking up
-                        <strong>system design &amp; RAG</strong>, grinding <strong>Java DSA</strong>,
-                        and prepping for 2027 placements.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ EXPERIENCE ============ -->
-        <section id="experience" class="section">
-            <div class="container">
-                <div class="sec-head">
-                    <span class="sec-num">02</span>
-                    <h2 class="sec-h">Experience</h2>
-                </div>
-
-                <p class="sec-intro">Short stints. Real systems. Receipts below.</p>
-
-                <ol class="exp">
-                    <li class="exp-item">
-                        <div class="exp-meta">
-                            <span class="exp-range">2025 · Remote</span>
-                            <span class="exp-type">Internship</span>
+            <!-- ======================= INDEX ======================= -->
+            <section class="view home is-active" id="home" data-label="Index" data-portal="home" aria-label="Index">
+                <div class="home-grid-bg" aria-hidden="true"></div>
+                <div class="view-scroll">
+                    <div class="home-main">
+                        <div class="home-copy">
+                            <p class="kicker">Field notes · Vol. 03</p>
+                            <h2 class="home-h" tabindex="-1">
+                                <span class="ln"><span>SYSTEMS</span></span>
+                                <span class="ln"><span>THAT</span></span>
+                                <span class="ln"><span>HOLD</span></span>
+                                <span class="ln"><span class="mark">UP.</span></span>
+                            </h2>
+                            <p class="home-lede">I'm Katula Vaishnavi. I build agents, retrieval pipelines and data platforms, and I write down the trade-offs.</p>
                         </div>
-                        <div class="exp-body">
-                            <h3 class="exp-h">AI &amp; Cloud Intern</h3>
-                            <p class="exp-place">
-                                <span class="exp-org">Edunet Foundation</span>
-                                <span class="exp-sep">×</span>
-                                <span class="exp-collab"><strong>IBM SkillsBuild</strong></span>
-                            </p>
-                            <ul class="exp-bullets">
-                                <li>Selected for a mentor-led program built around production AI on IBM Cloud — not the toy version.</li>
-                                <li>Shipped a hands-on capstone using Watson Studio, taking a dataset from raw rows to a deployed model.</li>
-                                <li>Wrote up the cloud-deployment pipeline as a runbook so the next cohort doesn't have to Google it.</li>
-                                <li>Picked up along the way: IBM Cloud, Watson Studio, classical ML, deployment basics.</li>
+
+                        <nav class="contents" aria-label="Contents">
+                            <p class="kicker">Contents</p>
+                            <ol>
+                                <li><button type="button" data-go="about"><em>00</em><span class="dash">—</span><span class="nm">Profile</span><i class="orb" aria-hidden="true"></i></button></li>
+                                <li><button type="button" data-go="corp"><em>01</em><span class="dash">—</span><span class="nm">Corporate Intelligence</span><i class="orb" aria-hidden="true"></i></button></li>
+                                <li><button type="button" data-go="rag"><em>02</em><span class="dash">—</span><span class="nm">AmazonQA-RAG</span><i class="orb" aria-hidden="true"></i></button></li>
+                                <li><button type="button" data-go="dwh"><em>03</em><span class="dash">—</span><span class="nm">Retail Warehouse</span><i class="orb" aria-hidden="true"></i></button></li>
+                                <li><button type="button" data-go="patient"><em>04</em><span class="dash">—</span><span class="nm">PatientFlow AI</span><i class="orb" aria-hidden="true"></i></button></li>
+                                <li><button type="button" data-go="fake"><em>05</em><span class="dash">—</span><span class="nm">FakeNewsAI</span><i class="orb" aria-hidden="true"></i></button></li>
+                                <li><button type="button" data-go="dsa"><em>06</em><span class="dash">—</span><span class="nm">Spatial DSA</span><i class="orb" aria-hidden="true"></i></button></li>
+                                <li><button type="button" data-go="medi"><em>07</em><span class="dash">—</span><span class="nm">MediCare AI</span><i class="orb" aria-hidden="true"></i></button></li>
+                                <li><button type="button" data-go="experience"><em>08</em><span class="dash">—</span><span class="nm">Background</span><i class="orb" aria-hidden="true"></i></button></li>
+                                <li><button type="button" data-go="skills"><em>09</em><span class="dash">—</span><span class="nm">Toolkit</span><i class="orb" aria-hidden="true"></i></button></li>
+                                <li><button type="button" data-go="contact"><em>10</em><span class="dash">—</span><span class="nm">Contact</span><i class="orb" aria-hidden="true"></i></button></li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                    <button class="home-enter" type="button" data-go="about" data-magnetic>
+                        <span>Open the notes</span>
+                        <span class="he-right"><span class="he-num">00</span><span class="arr" aria-hidden="true">→</span></span>
+                    </button>
+                    <div class="home-foot">
+                        <span>← → move between notes · 0–9 jump · Esc returns here</span>
+                        <button type="button" id="replayIntro">Replay intro</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ======================= 00 PROFILE ======================= -->
+            <section class="view dim d-about" id="about" data-label="Profile" data-portal="rings" data-acc="#FF3B1F" aria-labelledby="t-about">
+                <div class="view-scroll">
+                    <header class="dim-head">
+                        <p class="kicker rv">00 — Profile</p>
+                        <h2 class="dim-title split" id="t-about" tabindex="-1">I like problems with a measurable answer.</h2>
+                        <p class="dim-dek rv">Final-year Computer Science student at Malla Reddy Deemed to be University, Hyderabad. I work where machine learning meets the systems around it: the agent that calls tools, the retrieval layer that grounds it, and the data platform underneath.</p>
+                    </header>
+
+                    <div class="about-cols">
+                        <div class="rv">
+                            <h3 class="col-h">What I build</h3>
+                            <ul class="ledger">
+                                <li>Agents that call tools, keep state and hand numbers to models instead of guessing them.</li>
+                                <li>Retrieval pipelines that are scored, not just demoed.</li>
+                                <li>Warehouses and SQL layers with quality gates and an audit trail.</li>
                             </ul>
-                            <p class="exp-tech">
-                                IBM Cloud · Watson Studio · Python · Machine Learning · Cloud Deployment
-                            </p>
                         </div>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- ============ WORK ============ -->
-        <section id="work" class="section">
-            <div class="container">
-                <div class="sec-head">
-                    <span class="sec-num">03</span>
-                    <h2 class="sec-h">Selected Work</h2>
-                </div>
-
-                <p class="sec-intro">
-                    Three projects I'd happily defend in an interview — picked for what they changed, not what they tagged.
-                </p>
-
-                <ol class="work">
-
-                    <li class="work-item featured">
-                        <div class="work-num">01</div>
-                        <div class="work-body">
-                            <div class="work-meta">
-                                <span class="w-year">2025</span>
-                                <span class="w-sep">/</span>
-                                <span class="w-status live">
-                                    <span class="status-dot small"></span> in progress
-                                </span>
-                                <span class="w-sep">/</span>
-                                <span class="w-tag">★ featured</span>
-                            </div>
-                            <h3 class="work-title">
-                                <a href="https://github.com/K-Vaishnavi12" target="_blank" rel="noopener">
-                                    Bazaar Buddy
-                                    <svg class="w-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                                </a>
-                            </h3>
-                            <p class="work-sub">
-                                Voice-first agentic AI shopping assistant — built Telugu-first, English second.
-                            </p>
-                            <ul class="work-bullets">
-                                <li>1.4 billion Indians speak a language LLMs are still bad at. Bazaar Buddy starts with one of them.</li>
-                                <li>A grandmother sends a Telugu voice note — <em>"I need something for my grandson's birthday, under five hundred rupees"</em> — and the agent figures out the rest.</li>
-                                <li>A LangGraph state machine decodes intent, occasion, and budget, then routes through product-catalog tools and replies in her language, by voice.</li>
-                                <li>Designed so the next billion users aren't an afterthought — they're the default.</li>
-                                <li>Currently in active development; v2 is teaching it to remember conversations.</li>
+                        <div class="rv">
+                            <h3 class="col-h">Problems I enjoy</h3>
+                            <ul class="ledger">
+                                <li>Turning a vague request into something that can be measured.</li>
+                                <li>Explaining why a model said what it said.</li>
+                                <li>Everything after the notebook: the API, the schedule, the retry.</li>
                             </ul>
-                            <p class="work-tech">
-                                LangGraph · IndicTrans2 · Bhashini · Groq · Streamlit · Python · custom agent tools
-                            </p>
-                            <div class="work-links">
-                                <a href="https://github.com/K-Vaishnavi12" target="_blank" rel="noopener" class="w-link">
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12 0 17.302 3.438 21.8 8.207 23.387c.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                                    View on GitHub
-                                </a>
-                            </div>
                         </div>
-                    </li>
-
-                    <li class="work-item">
-                        <div class="work-num">02</div>
-                        <div class="work-body">
-                            <div class="work-meta">
-                                <span class="w-year">2024</span>
-                                <span class="w-sep">/</span>
-                                <span class="w-status">shipped</span>
+                        <div class="rv">
+                            <h3 class="col-h">Right now</h3>
+                            <div class="now" role="group" aria-label="Right now">
+                                <button type="button" class="now-tab" data-now="building" aria-pressed="true">Building</button>
+                                <button type="button" class="now-tab" data-now="learning" aria-pressed="false">Learning</button>
+                                <button type="button" class="now-tab" data-now="seeking" aria-pressed="false">Looking for</button>
                             </div>
-                            <h3 class="work-title">
-                                <a href="https://github.com/K-Vaishnavi12/Agentic-AI" target="_blank" rel="noopener">
-                                    Corporate Intelligence Platform
-                                    <svg class="w-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                                </a>
-                            </h3>
-                            <p class="work-sub">One-line subtitle that says exactly what it does.</p>
-                            <ul class="work-bullets">
-                                <li>The boring problem this project quietly solved.</li>
-                                <li>What you trained, fine-tuned, or wired together — in plain English.</li>
-                                <li>One number that proves it worked (accuracy, latency, users, rows processed).</li>
-                                <li>The honest constraint or trade-off you chose to live with.</li>
-                            </ul>
-                            <p class="work-tech">
-                                Python · scikit-learn · pandas · matplotlib · [your model]
-                            </p>
-                            <div class="work-links">
-                                <a href="https://github.com/K-Vaishnavi12/Agentic-AI" target="_blank" rel="noopener" class="w-link">
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12 0 17.302 3.438 21.8 8.207 23.387c.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                                    View on GitHub
-                                </a>
-                            </div>
+                            <p class="now-text" id="nowText"></p>
                         </div>
-                    </li>
-
-                    <li class="work-item">
-                        <div class="work-num">03</div>
-                        <div class="work-body">
-                            <div class="work-meta">
-                                <span class="w-year">2024</span>
-                                <span class="w-sep">/</span>
-                                <span class="w-status live">
-                                    <span class="status-dot small"></span> ongoing
-                                </span>
-                            </div>
-                            <h3 class="work-title">
-                                <a href="https://github.com/K-Vaishnavi12/E-commerce-Predictive-Analysis" target="_blank" rel="noopener">
-                                    E-commerce Predictive Analysis
-                                    <svg class="w-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                                </a>
-                            </h3>
-                            <p class="work-sub">Subtitle in the same direct tone.</p>
-                            <ul class="work-bullets">
-                                <li>The user or the dataset the project is built around.</li>
-                                <li>The interesting decision you made (model choice, pipeline shape, deployment trick).</li>
-                                <li>What changed because the project exists.</li>
-                            </ul>
-                            <p class="work-tech">
-                                Java · Spring · PostgreSQL · AWS · [any extras]
-                            </p>
-                            <div class="work-links">
-                                <a href="https://github.com/K-Vaishnavi12/E-commerce-Predictive-Analysis" target="_blank" rel="noopener" class="w-link">
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12 0 17.302 3.438 21.8 8.207 23.387c.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-                                    View on GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </li>
-
-                </ol>
-
-                <p class="more-link">
-                    <a href="https://github.com/K-Vaishnavi12" target="_blank" rel="noopener">
-                        See all projects on GitHub
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                    </a>
-                </p>
-            </div>
-        </section>
-
-        <!-- ============ SKILLS ============ -->
-        <section id="skills" class="section">
-            <div class="container">
-                <div class="sec-head">
-                    <span class="sec-num">04</span>
-                    <h2 class="sec-h">Skills</h2>
-                </div>
-
-                <p class="sec-intro">
-                    Tools I reach for, sorted by the kind of problem I'm trying to solve.
-                </p>
-
-                <dl class="skills">
-                    <div class="skill-row featured-row">
-                        <dt>
-                            AI &amp; Machine Learning
-                            <span class="dt-tag">primary</span>
-                        </dt>
-                        <dd>
-                            <span class="skill-desc">Where most of my time goes. Agents, fine-tuning, and getting models to behave in production.</span>
-                            <span class="skill-tools">LangChain · LangGraph · QLoRA fine-tuning · Hugging Face · PyTorch · scikit-learn · Groq · Ollama · IndicTrans2 · Bhashini</span>
-                        </dd>
                     </div>
 
-                    <div class="skill-row">
-                        <dt>Data &amp; Analytics</dt>
-                        <dd>
-                            <span class="skill-desc">Turning messy tables into things a human can act on.</span>
-                            <span class="skill-tools">SQL · Python (pandas, NumPy) · Tableau · matplotlib · seaborn · basic R · Excel (the underrated one)</span>
-                        </dd>
+                    <ol class="figures">
+                        <li class="rv"><b><span data-count="8">8</span><small>min</small></b><span>retail report refresh, previously about 4 hours of manual Excel</span></li>
+                        <li class="rv"><b data-count="12">12</b><span>normalised SQL tables under a clinic ML layer</span></li>
+                        <li class="rv"><b data-count="10">10</b><span>automated data-quality checks in the warehouse</span></li>
+                        <li class="rv"><b><span data-count="23">23</span><small>+</small></b><span>public repositories</span></li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- ======================= 01 CORPORATE ======================= -->
+            <section class="view dim d-corp" id="corp" data-label="Corporate Intelligence" data-portal="orbit" data-acc="#3D7BFF" aria-labelledby="t-corp">
+                <div class="view-scroll">
+                    <header class="dim-head">
+                        <p class="kicker rv">01 — Agents · Python · LangGraph</p>
+                        <h2 class="dim-title split" id="t-corp" tabindex="-1">Corporate Intelligence Platform</h2>
+                        <p class="dim-dek rv">An offline-first, multi-agent briefing system. Each agent pairs a local LLM with task-specific models. A LangGraph supervisor merges them into one executive briefing, and nothing leaves the machine.</p>
+                    </header>
+
+                    <div class="corp-stage">
+                        <div class="agents rv" id="agents">
+                            <svg class="agents-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="50" y1="50" x2="18" y2="18" /><line x1="50" y1="50" x2="82" y2="18" />
+                                <line x1="50" y1="50" x2="82" y2="82" /><line x1="50" y1="50" x2="18" y2="82" />
+                            </svg>
+                            <button type="button" class="agent core is-on" data-agent="chair" style="left:50%;top:50%"><b>Chairman briefing</b><small>supervisor</small></button>
+                            <button type="button" class="agent" data-agent="stock" style="left:18%;top:18%"><b>Stock</b><small>forecast</small></button>
+                            <button type="button" class="agent" data-agent="risk" style="left:82%;top:18%"><b>Risk</b><small>anomalies</small></button>
+                            <button type="button" class="agent" data-agent="senti" style="left:82%;top:82%"><b>Sentiment</b><small>news &amp; text</small></button>
+                            <button type="button" class="agent" data-agent="legal" style="left:18%;top:82%"><b>Legal</b><small>clauses</small></button>
+                        </div>
+                        <div class="agent-read rv" aria-live="polite">
+                            <p class="mono-label">Selected agent</p>
+                            <h3 id="agentName">Chairman briefing</h3>
+                            <p id="agentModel" class="agent-model">LangGraph supervisor · local LLM through Ollama</p>
+                            <p id="agentNote">Collects every agent's output and writes one briefing. The LLM only writes prose around figures the models have already produced.</p>
+                        </div>
                     </div>
 
-                    <div class="skill-row">
-                        <dt>Software &amp; Cloud</dt>
-                        <dd>
-                            <span class="skill-desc">The plumbing that keeps the demo from breaking on Monday.</span>
-                            <span class="skill-tools">Python · Java · JavaScript · HTML/CSS · Streamlit · Git · AWS · Azure · REST APIs · Linux</span>
-                        </dd>
+                    <div class="tri rv">
+                        <div><h3 class="col-h">Problem</h3><p>Leaders need one view of markets, filings and risk. SaaS tools ship sensitive data to a vendor, and plain LLMs hallucinate numbers.</p></div>
+                        <div><h3 class="col-h">Decision</h3><p>Ground every figure in a trained model. Forecasts, risk flags and labels come from ML. The LLM is only the narrator.</p></div>
+                        <div><h3 class="col-h">Trade-off</h3><p>Local models are smaller than hosted ones. In exchange, the whole platform runs on-premises once trained.</p></div>
+                    </div>
+                    <p class="stack rv">Python · LangGraph · LangChain · Ollama (phi3) · ChromaDB · PyTorch · scikit-learn · DistilBERT · ARIMA · LSTM</p>
+                    <p class="out-links rv"><a href="https://github.com/K-Vaishnavi12/Agentic-AI" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
+                </div>
+            </section>
+
+            <!-- ======================= 02 RAG ======================= -->
+            <section class="view dim d-rag" id="rag" data-label="AmazonQA-RAG" data-portal="vector" data-acc="#00B39A" aria-labelledby="t-rag">
+                <div class="view-scroll">
+                    <header class="dim-head">
+                        <p class="kicker rv">02 — Retrieval · LLM fine-tuning</p>
+                        <h2 class="dim-title split" id="t-rag" tabindex="-1">AmazonQA-RAG</h2>
+                        <p class="dim-dek rv">Question answering over Amazon product Q&amp;A. A QLoRA-tuned instruction model is grounded with FAISS retrieval, then three systems are compared to see which answers stay faithful to the evidence.</p>
+                    </header>
+
+                    <ol class="pipe rv" id="pipe" aria-label="Pipeline stages">
+                        <li><button type="button" class="is-on" data-step="0"><em>01</em>Question</button></li>
+                        <li><button type="button" data-step="1"><em>02</em>Embed</button></li>
+                        <li><button type="button" data-step="2"><em>03</em>Retrieve</button></li>
+                        <li><button type="button" data-step="3"><em>04</em>Generate</button></li>
+                        <li><button type="button" data-step="4"><em>05</em>Evaluate</button></li>
+                    </ol>
+                    <div class="pipe-read rv" aria-live="polite">
+                        <p class="mono-label" id="pipeTool">Streamlit</p>
+                        <p class="pipe-text" id="pipeText">A customer-style product question enters the Streamlit demo, which can switch between all three systems.</p>
                     </div>
 
-                    <div class="skill-row">
-                        <dt>Human Skills</dt>
-                        <dd>
-                            <span class="skill-desc">The unglamorous ones that decide whether the project actually ships.</span>
-                            <span class="skill-tools">Writing clearly · debugging calmly · asking the dumb question · giving feedback that lands · learning in public</span>
-                        </dd>
+                    <div class="ablation rv">
+                        <p class="mono-label">Three-way comparison · scored with RAGAS</p>
+                        <div class="abl-cols">
+                            <div><b>Base LLM</b><span>no retrieval</span></div>
+                            <div><b>RAG + Base</b><span>FAISS context</span></div>
+                            <div class="hot"><b>RAG + Fine-tuned</b><span>QLoRA adapters</span></div>
+                        </div>
+                        <p class="abl-metrics">faithfulness · answer relevancy · context precision · context recall</p>
+                        <p class="todo">TODO: add the measured scores from <code>results/ragas_comparison.png</code>.</p>
                     </div>
-                </dl>
-            </div>
-        </section>
 
-        <!-- ============ CERTIFICATIONS ============ -->
-        <section id="certs" class="section">
-            <div class="container">
-                <div class="sec-head">
-                    <span class="sec-num">05</span>
-                    <h2 class="sec-h">Certifications</h2>
+                    <div class="tri rv">
+                        <div><h3 class="col-h">Hallucination</h3><p>Answers are grounded in retrieved context, and hallucination resistance is measured with RAGAS faithfulness, not judged by eye.</p></div>
+                        <div><h3 class="col-h">Constraint</h3><p>4-bit NF4 quantisation with LoRA adapters keeps fine-tuning on Colab T4-class hardware.</p></div>
+                        <div><h3 class="col-h">Demo</h3><p>Model switching, inspection of the retrieved context, session history, and optional per-query RAGAS scoring.</p></div>
+                    </div>
+                    <p class="stack rv">Python · LangChain · sentence-transformers · FAISS · QLoRA / LoRA · PEFT · TRL · bitsandbytes · RAGAS · Streamlit</p>
+                    <p class="out-links rv"><a href="https://github.com/K-Vaishnavi12/QLORA" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
                 </div>
+            </section>
 
-                <p class="sec-intro">
-                    Receipts from the classroom-after-class — programs I picked, finished, and learned something from.
-                </p>
+            <!-- ======================= 03 WAREHOUSE ======================= -->
+            <section class="view dim d-dwh" id="dwh" data-label="Retail Warehouse" data-portal="frame" data-acc="#E89A00" aria-labelledby="t-dwh">
+                <div class="view-scroll">
+                    <header class="dim-head">
+                        <p class="kicker rv">03 — Data engineering</p>
+                        <h2 class="dim-title split" id="t-dwh" tabindex="-1">Retail Sales Data Warehouse</h2>
+                        <p class="dim-dek rv">One source of truth for a retail chain: daily KPIs, RFM segments and product performance, with full history when customer addresses or product prices change.</p>
+                    </header>
 
-                <ul class="certs-grid">
+                    <div class="dwh-metric rv">
+                        <span class="was">~4 h</span>
+                        <span class="to" aria-hidden="true">→</span>
+                        <span class="now-big"><b data-count="8">8</b> min</span>
+                        <span class="dwh-cap">Same report. Manual Excel replaced by an automated refresh.</span>
+                    </div>
 
-                    <li class="cert">
-                        <div class="cert-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="8" r="6"/>
-                                <path d="M9 13.5 7 22l5-3 5 3-2-8.5"/>
+                    <div class="arch rv" aria-label="Architecture">
+                        <div class="arch-docker"><span class="mono-label">Docker Compose</span></div>
+                        <ol class="arch-flow">
+                            <li>CSV export<small>OLTP daily</small></li>
+                            <li>Staging<small>raw layer</small></li>
+                            <li class="hot">Star schema<small>PostgreSQL 15</small></li>
+                            <li>Data marts<small>dbt</small></li>
+                            <li>Dashboards<small>Power BI · ODBC</small></li>
+                        </ol>
+                        <div class="arch-air"><span>Apache Airflow 2.9</span><span>retries ×3 · exponential backoff · email on failure · task-level DQ gates</span></div>
+                    </div>
+
+                    <div class="dwh-split">
+                        <figure class="star rv" aria-label="Star schema">
+                            <svg viewBox="0 0 400 260" aria-hidden="true">
+                                <g class="star-wires"><line x1="200" y1="130" x2="70" y2="50"/><line x1="200" y1="130" x2="330" y2="50"/><line x1="200" y1="130" x2="200" y2="225"/></g>
+                                <rect x="140" y="104" width="120" height="52" class="fact"/><text x="200" y="136" text-anchor="middle" class="t-fact">fact_sales</text>
+                                <rect x="10" y="28" width="120" height="44"/><text x="70" y="47" text-anchor="middle">dim_customer</text><text x="70" y="62" text-anchor="middle" class="t-sub">SCD Type 2</text>
+                                <rect x="270" y="28" width="120" height="44"/><text x="330" y="47" text-anchor="middle">dim_product</text><text x="330" y="62" text-anchor="middle" class="t-sub">SCD Type 2</text>
+                                <rect x="140" y="204" width="120" height="44"/><text x="200" y="231" text-anchor="middle">dim_date</text>
                             </svg>
-                        </div>
-                        <div class="cert-year">2025</div>
-                        <h3 class="cert-name">Google GenAI · AI/ML</h3>
-                        <p class="cert-issuer">Hack2Skill</p>
-                    </li>
-
-                    <li class="cert">
-                        <div class="cert-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17.5 19a4.5 4.5 0 0 0 1.5-8.74A6 6 0 0 0 7.05 9.5a4.5 4.5 0 0 0-.55 8.96"/>
-                                <path d="M12 12v8"/><path d="m8 16 4-4 4 4"/>
-                            </svg>
-                        </div>
-                        <div class="cert-year">2026</div>
-                        <h3 class="cert-name">AWS Learning · Generative AI</h3>
-                        <p class="cert-issuer">AWS Skill Builder</p>
-                    </li>
-
-                    <li class="cert">
-                        <div class="cert-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="4" width="18" height="14" rx="2"/>
-                                <path d="M3 10h18"/><path d="M8 14h3"/>
-                            </svg>
-                        </div>
-                        <div class="cert-year">2025</div>
-                        <h3 class="cert-name">Introduction to Technology &amp; AWS</h3>
-                        <p class="cert-issuer">Coursera</p>
-                    </li>
-
-                    <li class="cert">
-                        <div class="cert-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="3" width="8" height="8"/>
-                                <rect x="13" y="3" width="8" height="8"/>
-                                <rect x="3" y="13" width="8" height="8"/>
-                                <rect x="13" y="13" width="8" height="8"/>
-                            </svg>
-                        </div>
-                        <div class="cert-year">2023</div>
-                        <h3 class="cert-name">Microsoft Azure AI-900</h3>
-                        <p class="cert-issuer">Certiport / PearsonVUE</p>
-                    </li>
-
-                    <li class="cert">
-                        <div class="cert-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                                <polyline points="22 4 12 14.01 9 11.01"/>
-                            </svg>
-                        </div>
-                        <div class="cert-year">2025</div>
-                        <h3 class="cert-name">Infosys Pragati Cohort</h3>
-                        <p class="cert-issuer">Infosys SpringBoard · corporate readiness</p>
-                    </li>
-
-                    <li class="cert cert-accent">
-                        <div class="cert-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6 9h12l-1 8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9z"/>
-                                <path d="M8 9a4 4 0 0 1 8 0"/>
-                                <path d="M9 13h6"/>
-                            </svg>
-                        </div>
-                        <div class="cert-year">2026</div>
-                        <h3 class="cert-name">Cognizant® Technoverse Hackathon</h3>
-                        <p class="cert-issuer">Cognizant</p>
-                    </li>
-
-                </ul>
-            </div>
-        </section>
-
-        <!-- ============ EDUCATION ============ -->
-        <section id="education" class="section">
-            <div class="container">
-                <div class="sec-head">
-                    <span class="sec-num">06</span>
-                    <h2 class="sec-h">Education</h2>
+                            <figcaption>Address and price changes are kept as history (SCD Type 2), not overwritten.</figcaption>
+                        </figure>
+                        <ul class="ledger big rv">
+                            <li><b>10</b> automated data-quality checks</li>
+                            <li><b>3</b> retries with exponential backoff per task</li>
+                            <li><b>1</b> warehouse as the single source of truth</li>
+                        </ul>
+                    </div>
+                    <p class="stack rv">Python · PostgreSQL · Docker · Apache Airflow · dbt · Power BI · Star schema · ETL · SCD Type 2</p>
+                    <p class="out-links rv"><a href="https://github.com/K-Vaishnavi12/retail-dwh" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
                 </div>
+            </section>
 
-                <ol class="edu">
-                    <li class="edu-item">
-                        <div class="edu-meta">
-                            <span class="edu-range">2023 — 2027</span>
-                            <span class="edu-now">
-                                <span class="status-dot small"></span> now
-                            </span>
-                        </div>
-                        <div class="edu-body">
-                            <h3 class="edu-h">B.Tech, Computer Science &amp; Engineering</h3>
-                            <p class="edu-place">Malla Reddy Deemed to be University · Hyderabad</p>
-                            <p class="edu-desc">
-                                Four years of CS fundamentals — DSA, OS, DBMS, networks, OOP — held up against the things I built outside class. Most of what I know about ML, agents, and cloud came from labs, side projects, and a slightly unhealthy GitHub habit; the degree gave me the vocabulary to defend it in an interview.
-                            </p>
-                        </div>
-                    </li>
-                </ol>
-            </div>
-        </section>
+            <!-- ======================= 04 PATIENTFLOW ======================= -->
+            <section class="view dim d-patient" id="patient" data-label="PatientFlow AI" data-portal="pulse" data-acc="#7A5CFF" aria-labelledby="t-patient">
+                <div class="view-scroll">
+                    <header class="dim-head">
+                        <p class="kicker rv">04 — Healthcare · SQL + ML</p>
+                        <h2 class="dim-title split" id="t-patient" tabindex="-1">PatientFlow AI</h2>
+                        <p class="dim-dek rv">An outpatient clinic system built SQL first, with an ML layer that predicts appointment cancellation risk and wait-time ranges. Every prediction is stored so it can later be compared with what actually happened.</p>
+                    </header>
 
-        <!-- ============ CONTACT ============ -->
-        <section id="contact" class="section section-contact">
-            <div class="aurora aurora-2" aria-hidden="true"></div>
-            <div class="container">
-                <div class="sec-head sec-head-center">
-                    <span class="sec-num">07</span>
-                    <h2 class="sec-h">Contact</h2>
+                    <div class="ratio rv" aria-label="About 60 percent SQL and 40 percent ML">
+                        <div class="r-sql"><b>≈60%</b><span>SQL layer: 12 normalised tables, foreign keys, audit log, analytics in the database</span></div>
+                        <div class="r-ml"><b>≈40%</b><span>ML layer: XGBoost + LightGBM through FastAPI</span></div>
+                    </div>
+
+                    <ol class="flow-steps rv">
+                        <li><em>01</em><b>Generate</b><span>Appointment dataset produced by <code>generate_data.py</code></span></li>
+                        <li><em>02</em><b>Train</b><span>XGBoost classifier, isotonic-calibrated with an F1-tuned threshold, plus LightGBM quantile regressors for P10, P50 and P90</span></li>
+                        <li><em>03</em><b>Explain</b><span>ROC, PR and calibration curves, with SHAP for feature attribution</span></li>
+                        <li><em>04</em><b>Serve</b><span>FastAPI <code>/predict</code>, alongside SQL-driven <code>/stats</code></span></li>
+                        <li><em>05</em><b>Persist</b><span>Predictions and recommended slots written back to tables</span></li>
+                    </ol>
+
+                    <div class="metrics rv">
+                        <p class="mono-label">Held-out test fold · temporal split · 20%</p>
+                        <table>
+                            <tbody>
+                                <tr><th scope="row">Cancellation · ROC-AUC</th><td>0.683</td></tr>
+                                <tr><th scope="row">Cancellation · PR-AUC</th><td>0.279 <small>vs 0.152 base rate</small></td></tr>
+                                <tr><th scope="row">Cancellation · Brier score</th><td>0.123</td></tr>
+                                <tr><th scope="row">Wait time · P50 MAE</th><td>9.11 min</td></tr>
+                                <tr><th scope="row">Wait time · P10–P90 coverage</th><td>79.8% <small>target 80%</small></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="fine">From <code>ml/reports/metrics.json</code>, measured on generated data.</p>
+                    </div>
+
+                    <div class="tri rv">
+                        <div><h3 class="col-h">Explainability</h3><p>SHAP attributions show which features drive a cancellation-risk score, and calibration plots check that a 0.3 really means 30%.</p></div>
+                        <div><h3 class="col-h">LLM integration</h3><p class="todo">TODO: describe the LLM integration. The repository README doesn't document it yet.</p></div>
+                        <div><h3 class="col-h">Audit</h3><p>Every create, update and delete is written to <code>audit_log</code>.</p></div>
+                    </div>
+                    <p class="stack rv">Python · MySQL · SQLAlchemy · FastAPI · XGBoost · LightGBM · SHAP · Pydantic</p>
+                    <p class="out-links rv"><a href="https://github.com/K-Vaishnavi12/PatientFlow-AI" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
                 </div>
+            </section>
 
-                <h2 class="contact-h">
-                    Let's build something the <span class="grad">internet</span> actually needs.
-                </h2>
-                <p class="contact-sub">
-                    I'm open to AI/ML, SDE, and data roles for 2027 — full-time, internships, or a hackathon team that takes itself seriously.
-                </p>
+            <!-- ======================= 05 FAKENEWS ======================= -->
+            <section class="view dim d-fake" id="fake" data-label="FakeNewsAI" data-portal="fork" data-acc="#FF3B1F" aria-labelledby="t-fake">
+                <div class="view-scroll">
+                    <header class="dim-head">
+                        <p class="kicker rv">05 — ML · NLP · Full stack</p>
+                        <h2 class="dim-title split" id="t-fake" tabindex="-1">FakeNewsAI</h2>
+                        <p class="dim-dek rv">A classifier score is easy to over-trust, so this system doesn't trust one. It cross-checks a trained model against live news coverage and fuses both signals with deterministic rules.</p>
+                    </header>
 
-                <a href="mailto:kvaishu0405@gmail.com" class="contact-email">
-                    kvaishu0405@gmail.com
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-                    </svg>
-                </a>
+                    <figure class="fork rv" aria-label="Two branches merged into one report">
+                        <div class="fork-in">Claim or article</div>
+                        <div class="fork-branches">
+                            <div><b>Branch 1 · Classifier</b><span>TF-IDF + logistic regression, plus stylometric signals</span></div>
+                            <div><b>Branch 2 · Live news</b><span>NewsAPI and Google News RSS, scored for source credibility</span></div>
+                        </div>
+                        <div class="fork-out"><b>Report</b><span>semantic corroboration → rule-based synthesis → optional LLM prose pass</span></div>
+                    </figure>
 
-                <div class="contact-links">
-                    <a href="https://github.com/K-Vaishnavi12" target="_blank" rel="noopener">GitHub</a>
-                    <a href="https://www.linkedin.com/in/katula-vaishnavi-346a14338" target="_blank" rel="noopener">LinkedIn</a>
-                    <a href="mailto:kvaishu0405@gmail.com">Email</a>
-                    <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+                    <div class="acc rv" id="acc">
+                        <p class="mono-label">Accuracy · reported honestly</p>
+                        <div class="acc-row hot"><span>Grouped 5-fold CV</span><i style="--w:67.12%"></i><b>67.1%</b></div>
+                        <div class="acc-row"><span>Headlines only</span><i style="--w:60.67%"></i><b>60.7%</b></div>
+                        <div class="acc-row base"><span>Majority baseline</span><i style="--w:51.1%"></i><b>51.1%</b></div>
+                        <p class="fine">Measured on 178 BuzzFeed articles, so the error bars are wide. I quote the grouped cross-validation figure rather than the more flattering 83% single holdout. The model still needs re-measuring after the WELFake and ISOT datasets are added.</p>
+                    </div>
+
+                    <div class="tri rv">
+                        <div><h3 class="col-h">Guardrails</h3><p>CORS allow-list, per-IP rate limits, input-size caps and parameter validation on the Flask API.</p></div>
+                        <div><h3 class="col-h">LLM boundary</h3><p>Confidence and red flags come from the rule engine. The optional LLM only rewrites prose, and retrieved text is treated as untrusted input.</p></div>
+                        <div><h3 class="col-h">Interface</h3><p>React and Vite front end, with the Flask API behind a dev proxy.</p></div>
+                    </div>
+                    <p class="stack rv">Python · scikit-learn · Flask · React · Vite · NewsAPI · Hugging Face (optional)</p>
+                    <p class="out-links rv"><a href="https://github.com/K-Vaishnavi12/FakeNewsAI" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
                 </div>
-            </div>
-        </section>
+            </section>
 
-    </main>
+            <!-- ======================= 06 SPATIAL DSA ======================= -->
+            <section class="view dim d-dsa" id="dsa" data-label="Spatial DSA" data-portal="constellation" data-acc="#E8B100" aria-labelledby="t-dsa">
+                <div class="view-scroll">
+                    <header class="dim-head">
+                        <p class="kicker rv">06 — Interaction · WebGL</p>
+                        <h2 class="dim-title split" id="t-dsa" tabindex="-1">Spatial DSA Tutor</h2>
+                        <p class="dim-dek rv">An immersive lab where data structures float in zero gravity. Learners grab nodes with a webcam pinch gesture, the mouse or the keyboard.</p>
+                    </header>
 
-    <!-- ============ FOOTER ============ -->
-    <footer class="footer">
-        <div class="container footer-inner">
-            <p class="footer-left">
-                © 2027 <strong>Katula Vaishnavi</strong> · Designed and built in Hyderabad. No templates, no AI website builders &mdash; only an unreasonable amount of CSS.
-            </p>
-            <a href="#top" class="footer-top">
-                Back to top
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-            </a>
-        </div>
-    </footer>
+                    <div class="dsa-lab rv">
+                        <canvas id="dsaCanvas" aria-label="Interactive graph. Drag the nodes." role="img"></canvas>
+                        <div class="dsa-ui">
+                            <span class="mono-label">Drag a node · it springs back into the structure</span>
+                            <div class="dsa-btns">
+                                <button type="button" data-shape="tree" class="is-on">Binary tree</button>
+                                <button type="button" data-shape="list">Linked list</button>
+                                <button type="button" data-shape="graph">Graph</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="fine rv">A 2D sketch of the idea. The real project renders in 3D with Three.js and tracks your hand through MediaPipe.</p>
 
+                    <div class="tri rv">
+                        <div><h3 class="col-h">Gestures</h3><p>Pinch (thumb and index closer than 0.38× hand scale) grabs a node. Spreading past 0.60× releases it.</p></div>
+                        <div><h3 class="col-h">Latency</h3><p>MediaPipe Hands at model complexity 0 keeps tracking light and responsive.</p></div>
+                        <div><h3 class="col-h">Fallbacks</h3><p>Mouse, keyboard and simulated controls work alongside gestures, so no webcam is required.</p></div>
+                    </div>
+                    <p class="stack rv">JavaScript · Three.js · CSS2DRenderer · MediaPipe Hands · Vite</p>
+                    <p class="out-links rv"><a href="https://github.com/K-Vaishnavi12/Hand-Gesture-Gaming" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
+                </div>
+            </section>
+
+            <!-- ======================= 07 MEDICARE ======================= -->
+            <section class="view dim d-medi" id="medi" data-label="MediCare AI" data-portal="tri" data-acc="#14A37F" aria-labelledby="t-medi">
+                <div class="view-scroll">
+                    <header class="dim-head">
+                        <p class="kicker rv">07 — Healthcare · Live demo</p>
+                        <h2 class="dim-title split" id="t-medi" tabindex="-1">MediCare AI Chatbot</h2>
+                        <p class="dim-dek rv">The public assistant for MediCare AI, an AI-powered healthcare and digital-prescription system. It works in English, Hindi and Telugu, runs entirely in the browser, and stores no patient data.</p>
+                    </header>
+
+                    <div class="medi-stage rv">
+                        <div class="lang-switch" role="group" aria-label="Language">
+                            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                            <button type="button" data-lang="hi" aria-pressed="false">HI</button>
+                            <button type="button" data-lang="te" aria-pressed="false">TE</button>
+                        </div>
+                        <div class="chat" aria-live="polite">
+                            <p class="bubble you" id="chatQ"></p>
+                            <p class="bubble bot" id="chatA"></p>
+                        </div>
+                        <p class="fine">Illustrative copy showing the safety-first tone. This is not a transcript.</p>
+                    </div>
+
+                    <div class="tri rv">
+                        <div><h3 class="col-h">Covers</h3><p>The platform, sample doctors, appointments, digital prescriptions, privacy and care navigation.</p></div>
+                        <div><h3 class="col-h">Safety</h3><p>Information only. It never diagnoses or prescribes, and says so clearly.</p></div>
+                        <div><h3 class="col-h">Crawlable</h3><p>Every section is also plain HTML with a sitemap, so knowledge-base crawlers can read it.</p></div>
+                    </div>
+                    <p class="stack rv">JavaScript · HTML · CSS · GitHub Pages · multilingual UI (EN / HI / TE)</p>
+                    <p class="out-links rv">
+                        <a href="https://k-vaishnavi12.github.io/medicare-ai-chatbot/" target="_blank" rel="noopener">Open the live demo ↗</a>
+                        <a href="https://github.com/K-Vaishnavi12/medicare-ai-chatbot" target="_blank" rel="noopener">Source ↗</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ======================= 08 BACKGROUND ======================= -->
+            <section class="view dim d-exp" id="experience" data-label="Background" data-portal="ticks" data-acc="#FF3B1F" aria-labelledby="t-exp">
+                <div class="view-scroll">
+                    <header class="dim-head">
+                        <p class="kicker rv">08 — Background</p>
+                        <h2 class="dim-title split" id="t-exp" tabindex="-1">Education, experience and the route here.</h2>
+                    </header>
+
+                    <ol class="journey">
+                        <li class="rv"><span class="yr">2023</span><div><h3>B.Tech, Computer Science &amp; Engineering begins</h3><p class="where">Malla Reddy Deemed to be University · Hyderabad</p><p>Data structures, operating systems, databases, networks and OOP. Earned Microsoft Azure AI-900 in the same year.</p></div></li>
+                        <li class="rv"><span class="yr">2025</span><div><h3>AI &amp; Cloud Intern</h3><p class="where">Edunet Foundation × IBM SkillsBuild · Remote</p><p>A mentor-led programme on production AI with IBM Cloud. Built a Watson Studio capstone from raw data to a deployed model, and wrote the deployment runbook for the next cohort.</p></div></li>
+                        <li class="rv"><span class="yr">2026</span><div><h3>Systems, not exercises</h3><p class="where">Projects in these notes</p><p>Multi-agent briefings, retrieval evaluation, a warehouse with SCD Type 2, and a SQL-first clinic platform. Took part in the Cognizant Technoverse Hackathon.</p></div></li>
+                        <li class="rv"><span class="yr">2027</span><div><h3>Graduation</h3><p class="where">Open to AI/ML, SDE and Data roles</p><p>Looking for a team that puts models into real products.</p></div></li>
+                    </ol>
+
+                    <h3 class="col-h rv">Certifications</h3>
+                    <ul class="certs">
+                        <li class="rv"><span>2026</span><b>AWS Learning · Generative AI</b><em>AWS Skill Builder</em></li>
+                        <li class="rv"><span>2026</span><b>Cognizant Technoverse Hackathon</b><em>Cognizant</em></li>
+                        <li class="rv"><span>2025</span><b>Google GenAI · AI/ML</b><em>Hack2Skill</em></li>
+                        <li class="rv"><span>2025</span><b>Infosys Pragati Cohort</b><em>Infosys Springboard</em></li>
+                        <li class="rv"><span>2025</span><b>Introduction to Technology &amp; AWS</b><em>Coursera</em></li>
+                        <li class="rv"><span>2023</span><b>Microsoft Azure AI-900</b><em>Certiport / Pearson VUE</em></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ======================= 09 TOOLKIT ======================= -->
+            <section class="view dim d-skills" id="skills" data-label="Toolkit" data-portal="scatter" data-acc="#3D7BFF" aria-labelledby="t-skills">
+                <div class="view-scroll">
+                    <header class="dim-head">
+                        <p class="kicker rv">09 — Toolkit</p>
+                        <h2 class="dim-title split" id="t-skills" tabindex="-1">Tools, with receipts.</h2>
+                        <p class="dim-dek rv">A small number means the tool appears in that many notes. Select it to jump to the evidence.</p>
+                    </header>
+
+                    <div class="kit" id="kit">
+                        <div class="kit-cat rv"><h3>Programming</h3><p>
+                            <button type="button" data-in="corp rag dwh patient fake">Python</button>
+                            <button type="button" data-in="dwh patient">SQL</button></p></div>
+                        <div class="kit-cat rv"><h3>Machine learning</h3><p>
+                            <button type="button" data-in="corp fake">Scikit-learn</button>
+                            <button type="button" data-in="">TensorFlow</button>
+                            <button type="button" data-in="corp rag">PyTorch</button></p></div>
+                        <div class="kit-cat rv"><h3>Data</h3><p>
+                            <button type="button" data-in="">Pandas</button>
+                            <button type="button" data-in="">NumPy</button>
+                            <button type="button" data-in="">EDA</button>
+                            <button type="button" data-in="">Data preprocessing</button></p></div>
+                        <div class="kit-cat rv"><h3>AI</h3><p>
+                            <button type="button" data-in="corp rag fake">LLMs</button>
+                            <button type="button" data-in="rag">RAG</button>
+                            <button type="button" data-in="corp rag">LangChain</button>
+                            <button type="button" data-in="corp">AI agents</button></p></div>
+                        <div class="kit-cat rv"><h3>Backend</h3><p>
+                            <button type="button" data-in="fake">Flask</button>
+                            <button type="button" data-in="patient">FastAPI</button>
+                            <button type="button" data-in="patient fake">REST APIs</button></p></div>
+                        <div class="kit-cat rv"><h3>Databases</h3><p>
+                            <button type="button" data-in="dwh">PostgreSQL</button>
+                            <button type="button" data-in="">NoSQL</button></p></div>
+                        <div class="kit-cat rv"><h3>Tools</h3><p>
+                            <button type="button" data-in="dwh">Docker</button>
+                            <button type="button" data-in="">Git</button>
+                            <button type="button" data-in="">GitHub</button>
+                            <button type="button" data-in="dwh">Power BI</button>
+                            <button type="button" data-in="dwh">Apache Airflow</button></p></div>
+                        <div class="kit-cat rv"><h3>Cloud</h3><p>
+                            <button type="button" data-in="">Google Cloud</button>
+                            <button type="button" data-in="experience">Microsoft Azure</button></p></div>
+                    </div>
+
+                    <div class="kit-read rv" id="kitRead" aria-live="polite">
+                        <p class="mono-label">Evidence</p>
+                        <p class="kit-empty">Select a tool.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ======================= 10 CONTACT ======================= -->
+            <section class="view dim d-contact" id="contact" data-label="Contact" data-portal="waves" data-acc="#FF3B1F" aria-labelledby="t-contact">
+                <div class="signal-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="view-scroll">
+                    <header class="dim-head">
+                        <p class="kicker rv">10 — Contact</p>
+                        <h2 class="dim-title split" id="t-contact" tabindex="-1">Open a channel.</h2>
+                        <p class="dim-dek rv">Open to AI/ML, SDE and Data roles and internships starting 2027. Email is the fastest way to reach me.</p>
+                    </header>
+
+                    <a class="mail rv" href="mailto:kvaishu0405@gmail.com" data-magnetic>kvaishu0405@<wbr>gmail.com</a>
+
+                    <div class="term rv">
+                        <p class="term-cmd"><span>❯</span> contact --list</p>
+                        <dl>
+                            <dt>email</dt><dd><a href="mailto:kvaishu0405@gmail.com">kvaishu0405@gmail.com</a> <button type="button" id="copyEmail" class="mini">copy</button></dd>
+                            <dt>github</dt><dd><a href="https://github.com/K-Vaishnavi12" target="_blank" rel="noopener">github.com/K-Vaishnavi12</a></dd>
+                            <dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/katula-vaishnavi-346a14338" target="_blank" rel="noopener">in/katula-vaishnavi-346a14338</a></dd>
+                            <dt>resume</dt><dd><a href="assets/resume.pdf" target="_blank" rel="noopener">resume.pdf</a></dd>
+                            <dt>demo</dt><dd><a href="https://k-vaishnavi12.github.io/medicare-ai-chatbot/" target="_blank" rel="noopener">medicare-ai-chatbot</a></dd>
+                            <dt>other</dt><dd class="todo">TODO: add any other profile (LeetCode, Kaggle) or remove this line</dd>
+                        </dl>
+                        <p class="term-cmd"><span>❯</span> status</p>
+                        <p class="term-ok"><span class="dot"></span> available · Hyderabad, India · IST (UTC+5:30)</p>
+                    </div>
+                    <p class="colophon">© <span data-year>2026</span> Katula Vaishnavi · Designed and built in Hyderabad</p>
+                </div>
+            </section>
+        </main>
+
+        <nav class="dim-nav" id="dimNav" aria-label="Note navigation">
+            <button type="button" id="prevNote"><span aria-hidden="true">←</span> <span class="lbl" id="prevLbl"></span></button>
+            <button type="button" data-go="home" class="dn-index">Index</button>
+            <button type="button" id="nextNote"><span class="lbl" id="nextLbl"></span> <span aria-hidden="true">→</span></button>
+        </nav>
+    </div>
+
+    <canvas class="portal-canvas" id="portalCanvas" aria-hidden="true"></canvas>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="js/main.js"></script>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="quake"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="1" seed="3" result="n"><animate attributeName="seed" from="1" to="40" dur="0.6s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="0" id="quakeMap"/></filter>
+    </svg>
+
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
