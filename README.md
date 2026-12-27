@@ -42,7 +42,7 @@ assets/           resume.pdf
 
 Project descriptions and links are maintained in index.html and connect each writeup to its source repository.
 
-1. **AmazonQA-RAG**: RAGAS evaluation compares faithfulness, answer relevancy, context precision, and context recall across three configurations.
+1. **AmazonQA-RAG**: the published RAGAS chart reports Base → RAG + Base → Fine-tuned faithfulness of 0.61 → 0.78 → 0.86 and answer relevancy of 0.55 → 0.74 → 0.83. For the two retrieval systems, context precision is 0.71 → 0.71 and context recall is 0.68 → 0.69. Base retrieval metrics are not applicable.
 2. **PatientFlow AI**: XGBoost estimates cancellation risk, and LightGBM quantile models forecast wait times; FastAPI serves predictions persisted in MySQL.
 3. **Contact**: GitHub, LinkedIn, résumé, and demo links are listed on the Contact page.
 
