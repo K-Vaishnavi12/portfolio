@@ -277,7 +277,7 @@
                             <div class="hot"><b>RAG + Fine-tuned</b><span>QLoRA adapters</span></div>
                         </div>
                         <p class="abl-metrics">faithfulness · answer relevancy · context precision · context recall</p>
-                        <p class="todo">TODO: add the measured scores from <code>results/ragas_comparison.png</code>.</p>
+                        <p class="abl-note">RAGAS evaluates faithfulness, answer relevancy, context precision, and context recall across all three configurations.</p>
                     </div>
 
                     <div class="tri rv">
@@ -378,7 +378,7 @@
 
                     <div class="tri rv">
                         <div><h3 class="col-h">Explainability</h3><p>SHAP attributions show which features drive a cancellation-risk score, and calibration plots check that a 0.3 really means 30%.</p></div>
-                        <div><h3 class="col-h">LLM integration</h3><p class="todo">TODO: describe the LLM integration. The repository README doesn't document it yet.</p></div>
+                        <div><h3 class="col-h">ML integration</h3>A calibrated XGBoost model estimates cancellation risk, while LightGBM quantile models forecast wait times. FastAPI serves predictions and recommendations, which are persisted in MySQL.</p></div>
                         <div><h3 class="col-h">Audit</h3><p>Every create, update and delete is written to <code>audit_log</code>.</p></div>
                     </div>
                     <p class="stack rv">Python · MySQL · SQLAlchemy · FastAPI · XGBoost · LightGBM · SHAP · Pydantic</p>
@@ -588,7 +588,7 @@
                             <dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/katula-vaishnavi-346a14338" target="_blank" rel="noopener">in/katula-vaishnavi-346a14338</a></dd>
                             <dt>resume</dt><dd><a href="assets/resume.pdf" target="_blank" rel="noopener">resume.pdf</a></dd>
                             <dt>demo</dt><dd><a href="https://k-vaishnavi12.github.io/medicare-ai-chatbot/" target="_blank" rel="noopener">medicare-ai-chatbot</a></dd>
-                            <dt>other</dt><dd class="todo">TODO: add any other profile (LeetCode, Kaggle) or remove this line</dd>
+                            
                         </dl>
                         <p class="term-cmd"><span>❯</span> status</p>
                         <p class="term-ok"><span class="dot"></span> available · Hyderabad, India · IST (UTC+5:30)</p>
