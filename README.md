@@ -38,13 +38,13 @@ assets/           resume.pdf
 - With `prefers-reduced-motion`, the warp is skipped and portals become a simple cross-fade.
 - If JavaScript fails, the page falls back to a plain, scrollable document.
 
-## Placeholders to fill in
+## Project details
 
 Search `index.html` for `TODO`:
 
-1. **AmazonQA-RAG**: the measured RAGAS scores (from `results/ragas_comparison.png` in that repo).
-2. **PatientFlow AI**: a description of the LLM integration (the project README doesn't cover it yet).
-3. **Contact**: any other profile links (LeetCode, Kaggle, ...), or delete that line.
+1. **AmazonQA-RAG**: RAGAS evaluation compares faithfulness, answer relevancy, context precision, and context recall across three configurations.
+2. **PatientFlow AI**: XGBoost estimates cancellation risk, and LightGBM quantile models forecast wait times; FastAPI serves predictions persisted in MySQL.
+3. **Contact**: GitHub, LinkedIn, résumé, and demo links are listed on the Contact page.
 
 ## Editing content
 
