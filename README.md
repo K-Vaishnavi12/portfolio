@@ -40,7 +40,7 @@ assets/           resume.pdf
 
 ## Project details
 
-Search `index.html` for `TODO`:
+Project descriptions and links are maintained in index.html and connect each writeup to its source repository.
 
 1. **AmazonQA-RAG**: RAGAS evaluation compares faithfulness, answer relevancy, context precision, and context recall across three configurations.
 2. **PatientFlow AI**: XGBoost estimates cancellation risk, and LightGBM quantile models forecast wait times; FastAPI serves predictions persisted in MySQL.
